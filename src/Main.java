@@ -5,8 +5,8 @@ import java.util.Set;
 
 public class Main {
 
-  // The time complexity is:
-  // YOUR ANSWER HERE
+  // The time complexity is: O(n^2) where n = x
+  // YOUR ANSWER HERE 
   public static void timesTable(int x) {
     for(int i = 1; i <= x; i++) {
         for(int j = 1; j <= x; j++) {
@@ -16,7 +16,7 @@ public class Main {
     }
   }
 
-  // The time complexity is:
+  // The time complexity is: O(n) where n = letters
   // YOUR ANSWER HERE
   public static void printLetters(String word) {
     char[] letters = word.toCharArray();
@@ -26,7 +26,7 @@ public class Main {
     }
   }
 
-  // The time complexity is:
+  // The time complexity is: O(1)
   // YOUR ANSWER HERE
   public static boolean isBanned(String password) {
     String[] bannedPasswords = {"password", "hello", "qwerty"};
@@ -40,7 +40,7 @@ public class Main {
   }
 
 
-  // The time complexity is:
+  // The time complexity is: O(n) where n = nums
   // YOUR ANSWER HERE
   public static int computeProduct(int[] nums) {
     int total = 1;
@@ -50,7 +50,7 @@ public class Main {
     return total;
   }
 
-  // The time complexity is:
+  // The time complexity is: O(1)
   // YOUR ANSWER HERE
   public static void describeProduct(int[] nums) {
     System.out.println("About to compute the product of the array...");
@@ -59,7 +59,7 @@ public class Main {
   }
 
 
-  // The time complexity is:
+  // The time complexity is: O(n)
   // YOUR ANSWER HERE
   public static int computeFactorial(int n) {
     int result = 1;
@@ -71,6 +71,8 @@ public class Main {
 
   // Assume that the largest number is no bigger than the length
   // of the array
+  // The time complexity is: O(n) n = nums
+  // YOUR ANSWER HERE
   public static void computeAllFactorials(int[] nums) {
     for(int num : nums) {
         int result = computeFactorial(num);
@@ -80,7 +82,7 @@ public class Main {
 
 
   // assume that each String is bounded by a constant length
-  // The time complexity is:
+  // The time complexity is: O(1)
   // YOUR ANSWER HERE
   public static void checkIfContainedArrayList(ArrayList<String> arr, String target) {
     if (arr.contains(target)) {
@@ -93,7 +95,7 @@ public class Main {
 
   // assume n = wordsA.length = wordsB.length
   // assume that each String is bounded by a constant length
-  // The time complexity is:
+  // The time complexity is: O(n^2) n = a*b
   // YOUR ANSWER HERE
   public static boolean containsOverlap(String[] wordsA, String[] wordsB) {
     for(String wordA : wordsA) {
@@ -107,7 +109,7 @@ public class Main {
   }
 
   // assume that each String is bounded by a constant length
-  // The time complexity is:
+  // The time complexity is: O(n) n = a+b
   // YOUR ANSWER HERE
   public static boolean containsOverlap2(String[] wordsA, String[] wordsB) {
     Set<String> wordsSet = new HashSet<>();
@@ -124,7 +126,7 @@ public class Main {
     return false;
   }
 
-  // The time complexity is:
+  // The time complexity is: O(n) n = chars.length
   // YOUR ANSWER HERE
   public static void printCharacters(char[] chars) {
     for (int i = 0; i < chars.length; i++) {
@@ -132,14 +134,14 @@ public class Main {
       System.out.println("The character at index " + i + " is " + character);
     }
   }
-  // The time complexity is:
+  // The time complexity is: O(1)
   // YOUR ANSWER HERE
   public static double computeAverage(double a, double b) {
     return (a + b) / 2.0;
   }
 
   // assume that each String is bounded by a constant length
-  // The time complexity is:
+  // The time complexity is: O(1) 
   // YOUR ANSWER HERE
   public static void checkIfContainedHashSet(HashSet<String> set, String target)
   {
@@ -156,7 +158,7 @@ public class Main {
   // Otherwise, it returns "Person not found"
   // assume that each String is bounded by a constant length
   // What is the time complexity of this method?
-  // YOUR ANSWER HERE
+  // YOUR ANSWER HERE: O(n) where n = the length of the names array
   public static String emailLookup(String[] names, String[] emails, String queryName) {
     for(int i = 0; i < names.length; i++) {
       if (names[i].equals(queryName)) {
@@ -172,15 +174,18 @@ public class Main {
   // Write this method to efficiently return the corresponding email or "Person not found" if appropriate
   // assume that each String is bounded by a constant length
   // What is the time complexity of your solution?
-  // YOUR ANSWER HERE
+  // YOUR ANSWER HERE: O(1)
   public static String emailLookupEfficient(HashMap<String, String> namesToEmails, String queryName) {
-    return null;
+    if (namesToEmails.containsKey(queryName)) { //Checks to see if namesToEmails contain queryName
+      return namesToEmails.get(queryName); //returns the value if theres a match
+    }
+    return "Person not found"; // return if there's no match found
   }
 
   // What is the time complexity of this method?
   // assume that each String is bounded by a constant length
   // (assume the set and list have the same number of elements)
-  // YOUR ANSWER HERE
+  // YOUR ANSWER HERE: O(n^2)
   public static boolean hasCommon(HashSet<String> wordSet, ArrayList<String> wordList) {
     for(String word : wordSet) {
       if(wordList.contains(word)) {
@@ -193,8 +198,14 @@ public class Main {
   // Do not change the datatype of wordSet or wordList.
   // assume that each String is bounded by a constant length
   // What is the time complexity of your new solution?
-  // YOUR ANSWER HERE
+  // YOUR ANSWER HERE O(n)
   public static boolean hasCommonEfficient(HashSet<String> wordSet, ArrayList<String> wordList) {
+    HashSet<String> wordListSet = new HashSet<>(wordList); //Convert the arrayList to a string
+    for (String word : wordSet) { 
+      if (wordListSet.contains(word)) { 
+        return true;
+      }
+    }
     return false;
   }
 
@@ -203,7 +214,11 @@ public class Main {
   // The prices will be updated frequently throughout the day, and you need to efficiently update
   // and access the current price for each stock. The order of the ticker symbols is not important.
   // What would be a good choice of data structure?
-  // YOUR ANSWER HERE
+  // YOUR ANSWER HERE:
+  // The best is a Hashmap, the key would store string, the value would store the price.
+  // Instead of looping through the list of items everytime we need to access the price. 
+  // With a hashmap we just need to access the item by key and directly get the price by value.
+  // This method Gives us the best time complexity: O(1)
 
   // Suppose you are building a music player application where users can create playlists.
   // Songs can be added to the end of the playlist in the order the user chooses, and the user can
@@ -211,6 +226,9 @@ public class Main {
   // their position in the playlist.
   // What would be a good choice of data structure?
   // YOUR ANSWER HERE
+  // A good data structure would be an arraylist. we can skip to the next or previous by using next/previous.
+  // we can access the songs by position by using index.
+  // the complexity would be : O(1)
 
   // Suppose you are developing a search feature that keeps track of the user's
   // recent search queries. You want to store the queries in the order they were made,
@@ -219,4 +237,7 @@ public class Main {
   // to optimize for fast lookups or deletions.
   // What would be a good choice of data structure?
   // YOUR ANSWER HERE
+  // A good data structure would be an arraylist. same as the song one, we can put these searches in order by recent.
+  // and if we need to delete or access the search, we can use List.pop() for delete, and search by index for lookup.
+  // the complexity would be: O(1)
 }
